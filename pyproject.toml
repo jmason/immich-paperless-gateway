@@ -1,0 +1,15 @@
+# Lint and type-check settings only: the scripts carry their own dependencies (uv inline
+# metadata), so there is no package to build here.
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "SIM", "ISC", "LOG"]
+# Single-module scripts: logging through the root logger is fine.
+ignore = ["LOG015"]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
