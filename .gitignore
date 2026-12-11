@@ -1,0 +1,15 @@
+# Secrets: Immich API key, Paperless token, Slack webhook
+.env
+
+# Build and test clutter
+__pycache__/
+.pytest_cache/
+
+# Runtime files: they hold Immich asset ids and file names of personal photos
+state.json
+state.json.lock
+*.log
+
+# Classifier review output: embeds thumbnails of your documents
+review.html
+labels.txt
