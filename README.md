@@ -2,13 +2,14 @@
 
 A bot that finds photos of documents in Immich, and files them in Paperless-ngx.
 
-Take a photo of a letter, bill, form or receipt with your phone. Immich uploads it. The bot
-finds it and sends it to Paperless-ngx for OCR and auto-tagging. It posts to a Slack channel
-twice: once when Paperless accepts the photo, and again with the title, tags and the first
-500 characters of text when the document is filed.
+Take a photo of a letter, bill, form or receipt with your phone. Immich uploads it. The bot finds
+it -- without any manual work -- and sends it to Paperless-ngx for OCR and auto-tagging.
 
 You do not have to sort photos into an album. The bot looks at every new camera photo, and
 decides by itself.
+
+It posts to a Slack channel twice: once when Paperless accepts the photo, and again with the
+title, tags and the first 500 characters of text when the document is filed.
 
 ## How it decides
 
