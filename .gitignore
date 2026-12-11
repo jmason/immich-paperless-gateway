@@ -13,3 +13,6 @@ state.json.lock
 # Classifier review output: embeds thumbnails of your documents
 review.html
 labels.txt
+
+# Editor swap files
+*.swp

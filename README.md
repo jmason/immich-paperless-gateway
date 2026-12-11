@@ -3,8 +3,9 @@
 A bot that finds photos of documents in Immich, and files them in Paperless-ngx.
 
 Take a photo of a letter, bill, form or receipt with your phone. Immich uploads it. The bot
-finds it, sends it to Paperless-ngx for OCR and auto-tagging, and posts the title, tags and
-the first 500 characters of text to a Slack channel.
+finds it and sends it to Paperless-ngx for OCR and auto-tagging. It posts to a Slack channel
+twice: once when Paperless accepts the photo, and again with the title, tags and the first
+500 characters of text when the document is filed.
 
 You do not have to sort photos into an album. The bot looks at every new camera photo, and
 decides by itself.
@@ -54,7 +55,7 @@ the fields on first use, and skips any Immich has no value for):
 | Immich photo   | URL  | `https://immich.example.com/photos/<asset id>` |
 | Photo taken    | date | 2024-11-12 (local date the photo was taken)    |
 | Camera         | text | Google Pixel 7a                                |
-| Photo location | text | Maynooth, Leinster, Ireland                    |
+| Photo location | text | Springfield, Illinois, USA                     |
 
 The bot does not set the Paperless "created" date: Paperless reads that from the document
 text, which is usually the date that matters. If setting the fields fails, the document stays
@@ -81,9 +82,9 @@ Things you need to do:
 5. Create `.env` next to `bot.py` and `chmod 600` it:
 
    ```
-   IMMICH_URL=https://immich.taint.org
+   IMMICH_URL=https://immich.example.com
    IMMICH_API_KEY=...
-   PAPERLESS_URL=https://paperless.home.taint.org
+   PAPERLESS_URL=https://paperless.example.com
    PAPERLESS_TOKEN=...
    SLACK_WEBHOOK_URL=https://hooks.slack.com/services/...
    ```
@@ -178,7 +179,14 @@ and not retried, because a retry could file the document twice.
 ## Tests
 
 ```
-uv run --with requests --with numpy --with pillow --with pytest pytest -q
+uv run --no-project --with requests --with numpy --with pillow --with pytest pytest -q
+```
+
+Lint and type-check (settings in `pyproject.toml`):
+
+```
+uvx ruff check .
+uvx mypy *.py
 ```
 
 The tests cover the Paperless task parser, the Slack message, and the pixel scoring on
@@ -196,7 +204,7 @@ synthetic images. They do not load CLIP.
   renames them.
 
 - CLIP still misses documents with big coloured blocks: most remaining misses have "a flyer
-  or leaflet" as their best match, for example a Vodafone bill photographed sideways.
+  or leaflet" as their best match, for example a phone bill photographed sideways.
 
 - Immich can hold two different files under the same file name. If both look like
   documents, both are filed.
